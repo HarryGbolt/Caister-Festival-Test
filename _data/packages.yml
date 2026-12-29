@@ -31,8 +31,8 @@ area:
     - "Invitation to the Sponsors' Reception"
     - "Trade stand"
 supporting:
-  status: Sold out
-  price: £300
+  status: Available
+  price: "£300"
   tagline: Back a festival feature
   description: Support one of the many features that help make Caister Festival a success. This package offers an excellent opportunity to promote your business while demonstrating your commitment to the local community.
   benefits:

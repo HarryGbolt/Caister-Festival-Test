@@ -926,7 +926,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 /* ============================================================
    EDITED IN THE EDITING TOOL: homepage notice, sponsor extras, info links
    ============================================================ */
-.site-notice { background: #FFD98A; color: #3d2600; font-weight: 700; text-align: center; padding: .9rem 1.2rem; }
+.site-notice { z-index: 2 !important; /* in front of the sky, which slides up behind the menu */  background: #FFD98A; color: #3d2600; font-weight: 700; text-align: center; padding: .9rem 1.2rem; }
 a.sslot-logo { text-decoration: none; }
 .sslot-profile { font-size: .78rem; font-weight: 500; color: #444; text-align: center; }
 .icard p a { color: var(--coral-deep); font-weight: 700; }

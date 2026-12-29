@@ -1,21 +1,4 @@
-intro: Here we go for [dates]
-soon_heading: x
-soon_text: x
-acts:
-  - name: Late Band
-    day: First day
-    time: 7:30 PM
-    headliner: true
-    description: Rock "covers" & more
-  - name: Early Band
-    day: First day
-    time: 9:15 AM
-  - name: Noon Act
-    day: First day
-    time: 12:00 PM
-  - name: Mystery Act
-    day: First day
-    time: null
-  - name: Sunday Band
-    day: Last day
-    time: 2:00 PM
+intro: We're busy putting together an amazing programme for [dates] — watch this space!
+soon_heading: Line-Up Coming Soon!
+soon_text: Our [year] artists and performers are being confirmed. Follow us on social media to be the first to know when the line-up drops!
+acts: []

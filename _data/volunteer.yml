@@ -1,16 +1,12 @@
 intro: Caister Festival is entirely run by volunteers from our community. Whether you can spare a couple of hours or a full day, we'd love your help!
 roles_note: Choose a role that suits you — every helping hand makes a difference!
-roles:
-  - name: Litter Picker
-    description: Two hours
+roles: []
 roles_soon_text: We'll be announcing volunteer roles for the festival weekend shortly. Keep an eye on our social media or get in touch to register your interest early.
 volunteer_form: ""
 committee_open: true
 committee_intro: Want to do more than just help on the day? Our committee is the team that makes Caister Festival happen — from planning and fundraising to logistics and communications. We're always looking for passionate local people to get more involved.
-committee_deadline: null
-roles_pdf: /downloads/roles.pdf
+committee_deadline: 30th May
+roles_pdf: ""
 roles_link: https://drive.google.com/file/d/12Jfq-_AGs99WcrSVDdSIvuv5swDFUHjJ/view?usp=drive_link
 committee_form: https://docs.google.com/forms/d/e/1FAIpQLSfo--JpTgoXVk-onq_07FtQYC1jHwMN-9ojgi0V8gRaptfWuQ/viewform
-thanks_names:
-  - Test Person
-  - Another Person
+thanks_names: []
