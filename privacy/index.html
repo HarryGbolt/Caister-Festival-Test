@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Privacy & Cookies"
+description: "How the Caister Festival website uses cookies and looks after your information."
+footer_sub: "A free community festival on the Norfolk coast."
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+
+  <div class="sec-wrap">
+    <!-- ===== SECTION: Privacy ===== -->
+    <div class="panel prose">
+      <div class="sec-title">Privacy &amp; Cookies</div>
+      <p class="sec-intro">A plain-English guide to what this website collects and why. Caister Festival is run by a volunteer committee.</p>
+
+      <h2>Visitor statistics (Google Analytics)</h2>
+      <p>If you press <strong>Accept</strong> on the cookie message, we use Google Analytics to see how the site is used: which pages are visited, roughly where visitors are, what type of device they use, how they found us and which buttons they press. We use this to improve the site and show sponsors how many people it reaches.</p>
+      <p>It works by saving small files called cookies on your device, with names starting <code>_ga</code>. Google processes this information for us, and may do so outside the UK. If you press <strong>No thanks</strong>, Google Analytics isn't loaded.</p>
+      <p>Your choice is remembered on your device. You can change it at any time:</p>
+      <p><button type="button" class="btn btn-navy" data-cookie-settings>Change my cookie choice</button></p>
+
+      <h2>Emails and forms</h2>
+      <p>If you email us or fill in one of our forms, we use your details to reply and to organise the festival. Our forms are provided by Google Forms.</p>
+
+      <h2>Other services</h2>
+      <p>The site is hosted by GitHub, and its lettering is loaded from Google Fonts. Like any website service, they receive your internet (IP) address when the page loads. Links to Facebook, Instagram, Google Maps and other sites follow those sites' own privacy policies.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask to see, correct or delete personal information we hold about you by emailing <a href="mailto:{{ f.email | escape }}">{{ f.email | escape }}</a>. If you're unhappy with how we've handled it, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office</a>.</p>
+      <p class="prose-note">Last updated: December 2026</p>
+    </div>
+  </div>

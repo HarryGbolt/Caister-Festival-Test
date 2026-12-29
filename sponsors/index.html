@@ -1,0 +1,95 @@
+---
+layout: default
+title: "Sponsors"
+description: "Caister Festival [year] sponsors and sponsorship packages. [headline]"
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+{%- assign sp = site.data.sponsors -%}{%- assign pk = site.data.packages -%}{%- assign heads = sp.sponsors | where: "package", "Headline" %}
+  <div class="sec-wrap">
+    <!-- ===== SECTION: Our Sponsors ===== -->
+    <div class="panel">
+      <div class="sec-title">Our Sponsors</div>
+      <p class="sec-intro">{{ sp.intro | escape }}</p>
+      <!-- Headline package includes: logo, business profile and link -->
+      {% if heads.size > 0 or pk.headline.status != "Sold out" -%}
+      <div class="spon-level" id="headline">
+        <div class="spon-level-hd">
+          <p class="sponsors-subhead">🌟 Headline Sponsor</p>
+        </div>
+        {%- for x in heads %}
+        <div class="headline-feature">
+          <div class="headline-logo">
+            {% if x.logo and x.logo != "" %}<img src="{{ B }}{{ x.logo }}" alt="{{ x.name | escape }} logo"/>{% endif %}
+          </div>
+          <div class="headline-body">
+            <span class="tag tag-gold">Proudly sponsored by</span>
+            <h3>{{ x.name | escape }}</h3>
+            {% if x.profile and x.profile != "" %}{% include paras.html text=x.profile %}{% endif %}
+            {% if x.link and x.link != "" %}<a href="{{ x.link | escape }}" class="btn {% if x.link contains 'facebook.com' %}btn-facebook{% else %}btn-navy{% endif %}" data-track="sponsor_click" data-label="{{ x.name | escape }}" target="_blank" rel="noopener">Visit {{ x.name | escape }}{% if x.link contains 'facebook.com' %} on Facebook{% endif %} →</a>{% endif %}
+          </div>
+        </div>
+        {%- else %}
+        <div class="spon-grid spon-grid-lg"><a href="{{ B }}/contact/" class="sslot" data-track="sponsor_enquiry_click">Be our Headline Sponsor — get in touch</a></div>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      {%- comment -%} The other three levels. Area: logo, profile and link. Supporting: logo and link. Community: logo only. {%- endcomment -%}
+      {%- assign levels = "Area,Supporting,Community" | split: "," -%}
+      {%- for level in levels -%}
+        {%- assign key = level | downcase -%}{%- assign these = sp.sponsors | where: "package", level -%}{%- assign status = pk[key].status -%}
+        {%- if these.size > 0 or status != "Sold out" %}
+      <div class="spon-level">
+        <div class="spon-level-hd">
+          <p class="sponsors-subhead">{% if level == "Area" %}📍{% elsif level == "Supporting" %}🎪{% else %}🤝{% endif %} {{ level }} Sponsors</p>
+          {% if status == "Only a few left" %}<span class="tag tag-few">Only a few left</span>{% endif %}
+        </div>
+        <div class="spon-grid{% if level == "Area" %} spon-grid-lg{% endif %}">
+          {%- for x in these -%}
+          {%- assign linked = false -%}{%- if level != "Community" and x.link and x.link != "" -%}{%- assign linked = true -%}{%- endif %}
+          {% if linked %}<a href="{{ x.link | escape }}" class="sslot-logo" data-track="sponsor_click" data-label="{{ x.name | escape }}" target="_blank" rel="noopener">{% else %}<div class="sslot-logo">{% endif %}
+            {% if x.logo and x.logo != "" %}<img src="{{ B }}{{ x.logo }}" alt="{{ x.name | escape }} logo"/>{% endif %}
+            <span class="sslot-name">{{ x.name | escape }}</span>
+            {% if level == "Area" and x.profile and x.profile != "" %}<span class="sslot-profile">{{ x.profile | strip | escape | newline_to_br }}</span>{% endif %}
+          {% if linked %}</a>{% else %}</div>{% endif %}
+          {%- endfor %}
+          {% if status != "Sold out" %}<a href="{{ B }}/contact/" class="sslot" data-track="sponsor_enquiry_click">{% if level == "Area" %}Sponsor a festival area — get in touch{% else %}Your logo here{% endif %}</a>{% endif %}
+        </div>
+      </div>
+        {%- endif -%}
+      {%- endfor %}
+    </div>
+    <!-- ===== SECTION: Sponsorship Packages ===== -->
+    <div class="panel panel-seafoam">
+      <div class="sec-title">Sponsorship Packages</div>
+      <p class="sec-intro">{{ pk.intro | escape }}</p>
+      {%- assign tiers = "headline:t-plat:🌟:Headline,area:t-gold:📍:Area,supporting:t-silver:🎪:Supporting,community:t-bronze:🤝:Community" | split: "," -%}
+      {%- for row in tiers -%}{%- assign t = row | split: ":" -%}{%- assign key = t[0] -%}{%- assign p = pk[key] %}
+      <div class="tier-card {{ t[1] }}{% if p.status == "Sold out" %} sold-out{% endif %}">
+        <div class="tier-hd"><span class="tier-emoji">{{ t[2] }}</span><div><h3>{{ t[3] }} Sponsor</h3><div class="tier-sub">{{ p.tagline | escape }}</div></div>{% if p.status == "Sold out" %}<span class="tag tag-soldout">Sold out</span>{% elsif p.status == "Only a few left" %}<span class="tag tag-few">Only a few left</span>{% endif %}</div>
+        <div class="tier-bd">
+          <p class="tier-desc">{{ p.description | escape }}</p>
+          <ul class="tier-list">
+            {%- for item in p.benefits %}
+            <li>{{ item | escape }}</li>
+            {%- endfor %}
+          </ul>
+          <div class="tier-price">{% if p.status == "Sold out" %}<s>{{ p.price | escape }}</s>{% if key == "headline" and heads.size > 0 %}<small>Thank you to {{ heads[0].name | escape }}, our {{ yr }} Headline Sponsor</small>{% endif %}{% else %}{{ p.price | escape }}{% endif %}</div>
+        </div>
+      </div>
+      {%- endfor %}
+      {% if pk.pack_pdf and pk.pack_pdf != "" -%}
+      <div class="download-box">
+        <div class="notice-icon">📄</div>
+        <h3>Get the Full Sponsorship Pack</h3>
+        <p>Download our sponsorship pack for the full breakdown of packages, benefits, and why Caister Festival is worth backing.</p>
+        <a href="{{ B }}{{ pk.pack_pdf }}" class="btn btn-navy" download data-track="sponsor_pack_download">⬇ Download Sponsorship Pack (PDF)</a>
+      </div>
+      {%- endif %}
+      <div class="notice-box center">
+        <div class="notice-icon">📩</div>
+        <h3 class="large">Looking for Something Different?</h3>
+        <p>We'd be delighted to discuss bespoke sponsorship opportunities tailored to your business — sponsoring a specific attraction, activity, printed material, or another part of the festival. We also gladly accept monetary or equipment donations, and voluntary support.</p>
+        <a href="{{ B }}/contact/" class="btn btn-coral" data-track="sponsor_enquiry_click">Contact Us →</a>
+      </div>
+    </div>
+  </div>

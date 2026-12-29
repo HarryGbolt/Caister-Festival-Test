@@ -1,0 +1,54 @@
+---
+layout: default
+title: "Contact"
+description: "Contact the Caister Festival team about stalls, sponsorship, volunteering or anything else."
+footer_sub: "A free community festival on the Norfolk coast."
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+
+  <div class="sec-wrap">
+    <div class="panel">
+      <div class="sec-title">Get in Touch</div>
+      <p class="sec-intro">{{ site.data.contact.intro | escape }}</p>
+      <div class="contact-box">
+        <h3>Contact Details</h3>
+        <div class="ci">
+          <div class="cic">✉️</div>
+          <div class="cit">
+            <strong>Email Us</strong>
+            <a href="mailto:{{ f.email | escape }}">{{ f.email | escape }}</a>
+          </div>
+        </div>
+        {% if f.facebook and f.facebook != "" -%}
+        <div class="ci">
+          <div class="cic">📘</div>
+          <div class="cit">
+            <strong>Facebook</strong>
+            <a href="{{ f.facebook | escape }}" target="_blank" rel="noopener" data-track="social_click" data-label="Facebook">Find us on Facebook</a>
+          </div>
+        </div>
+        {%- endif %}
+        {% if f.instagram and f.instagram != "" -%}
+        <div class="ci">
+          <div class="cic">📸</div>
+          <div class="cit">
+            <strong>Instagram</strong>
+            <a href="{{ f.instagram | escape }}" target="_blank" rel="noopener" data-track="social_click" data-label="Instagram">Find us on Instagram</a>
+          </div>
+        </div>
+        {%- endif %}
+        <div class="ci">
+          <div class="cic">📅</div>
+          <div class="cit">
+            <strong>The Event</strong>
+            {{ dates }}<br>
+            {{ f.venue | escape }}<br>
+            {{ f.street | escape }}, {{ f.village | escape }}, {{ f.postcode | escape }}
+          </div>
+        </div>
+        <div class="contact-note">
+          <p>🙏 <em>{{ site.data.contact.note | escape }}</em></p>
+        </div>
+      </div>
+    </div>
+  </div>

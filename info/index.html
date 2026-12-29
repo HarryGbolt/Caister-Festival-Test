@@ -1,0 +1,32 @@
+---
+layout: default
+title: "Info"
+description: "Visitor information for Caister Festival [year] – location, parking, accessibility and what to expect."
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+{%- assign inf = site.data.info -%}{%- assign d1 = f.first_day | date: "%Y-%m-%d" -%}{%- assign d2 = f.last_day | date: "%Y-%m-%d" -%}
+{%- capture linkcss -%}display:inline-block;margin-top:.8rem;color:var(--coral-deep);font-weight:700;font-size:.85rem;text-decoration:none;{%- endcapture -%}
+{%- capture pgap -%}</p>
+
+<p>{%- endcapture -%}
+{%- capture hrefroot -%}href="{{ B }}/{%- endcapture %}
+  <div class="sec-wrap">
+    <div class="panel">
+      <div class="sec-title">Useful Information</div>
+      <p class="sec-intro">{{ inf.intro | escape }}</p>
+      <div class="info-grid">
+        <!-- Venue and times come from the festival details -->
+        <div class="icard"><div class="iicon">📍</div><h3>Venue</h3><p><strong>{{ f.venue | escape }}</strong><br>{{ f.street | escape }}<br>{{ f.village | escape }}<br>{{ f.district | escape }}<br>{{ f.county | escape }}, {{ f.postcode | escape }}</p>{% if f.map_link and f.map_link != "" %}<a href="{{ f.map_link | escape }}" target="_blank" rel="noopener" data-track="directions_click" style="{{ linkcss }}">📌 Get Directions →</a>{% endif %}</div>
+        <div class="icard"><div class="iicon">🕛</div><h3>Times</h3><p><strong>{{ d1 | date: "%A" }}:</strong> {{ f.first_day_opens | upcase | escape }} – {{ f.first_day_closes | upcase | escape }}{% if d1 != d2 %}<br><strong>{{ d2 | date: "%A" }}:</strong> {{ f.last_day_opens | upcase | escape }} – {{ f.last_day_closes | upcase | escape }}{% endif %}</p></div>
+        {%- for c in inf.cards %}
+        {%- assign body = c.text | markdownify | strip | replace: pgap, "<br><br>" | replace: 'href="/', hrefroot %}
+        {%- if c.unconfirmed %}{% assign body = body | replace: "<p>", '<p class="phtext">' %}{% endif %}
+        <div class="icard"><div class="iicon">{{ c.emoji | escape }}</div><h3>{{ c.title | escape }}</h3>{{ body }}{% if c.map_link and c.map_link != "" %}<a href="{{ c.map_link | escape }}" target="_blank" rel="noopener" data-track="directions_click" style="{{ linkcss }}">📌 Get Directions →</a>{% endif %}</div>
+        {%- endfor %}
+      </div>
+      <div class="notice-box">
+        <h3>📢 More Info Coming Soon</h3>
+        <p class="small">Got a question? <a href="{{ B }}/contact/">Contact us here</a>.</p>
+      </div>
+    </div>
+  </div>

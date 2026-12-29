@@ -1,0 +1,33 @@
+---
+layout: default
+title: "Stalls"
+description: "Stalls at Caister Festival [year] – local businesses, charities, crafts, food and drink. Find out how to book a stall."
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+{%- assign st = site.data.stalls %}
+  <div class="sec-wrap">
+    <div class="panel">
+      <div class="sec-title">Festival Stalls</div>
+      <p class="sec-intro">{{ st.intro | escape }}</p>
+      {% if st.applications_open -%}
+      <div class="stalls-soon">
+        <div class="stalls-soon-icons" aria-hidden="true">🍔 🎨 🧶 🍕 🌿</div>
+        <h3>{{ st.apply_heading | escape }}</h3>
+        <p>{{ st.apply_text | escape }}</p>
+        {% if st.apply_form and st.apply_form != "" %}<a href="{{ st.apply_form | escape }}" target="_blank" rel="noopener" class="btn btn-coral" data-track="stall_apply_click">🛍️ Apply for a Stall →</a>{% endif %}
+      </div>
+      {%- endif %}
+      {% if st.stalls and st.stalls.size > 0 -%}
+      <p class="cat-heading">🛍️ {{ yr }} Stalls</p>
+      <div class="stalls-grid">
+        {% for item in st.stalls %}{% include card.html s=item %}{% endfor %}
+      </div>
+      {%- endif %}
+      {% if st.also and st.also.size > 0 -%}
+      <p class="cat-heading">🎉 Also at the Festival</p>
+      <div class="stalls-grid">
+        {% for item in st.also %}{% include card.html s=item %}{% endfor %}
+      </div>
+      {%- endif %}
+    </div>
+  </div>

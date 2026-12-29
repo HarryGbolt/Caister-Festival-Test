@@ -1,0 +1,301 @@
+# The editing forms (Pages CMS, https://app.pagescms.org).
+# Each entry below is one form. It edits the matching file in the _data folder.
+media:
+  - name: sponsors
+    label: Sponsor logos
+    input: images/sponsors
+    output: /images/sponsors
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: gallery
+    label: Gallery photos
+    input: images/gallery
+    output: /images/gallery
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: documents
+    label: PDFs
+    input: downloads
+    output: /downloads
+    extensions: [pdf]
+    rename: safe
+  - name: pictures
+    label: Other pictures
+    input: images/other
+    output: /images/other
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+settings:
+  config: false
+  content:
+    merge: true
+  commit:
+    templates:
+      update: "Edited {filename}"
+      create: "Added {filename}"
+      delete: "Deleted {filename}"
+
+components:
+  weblink:
+    type: string
+    pattern:
+      regex: "^(https?://\\S+)?$"
+      message: "Paste the whole link, starting with https://"
+  time:
+    type: string
+    pattern:
+      regex: "^(1[0-2]|[1-9]):[0-5][0-9] ?([AaPp][Mm])$"
+      message: "Write the time like 11:30 AM or 4:00 PM"
+  emoji:
+    type: string
+    label: Emoji
+    description: "One emoji. On Windows, press the Windows key and full stop to pick one."
+    options: { maxlength: 20 }
+  package:
+    type: object
+    fields:
+      - name: status
+        label: Is it still available?
+        type: select
+        required: true
+        options: { values: [Available, Only a few left, Sold out] }
+      - { name: price, label: Price, type: string, description: "Include the £ sign.", required: true }
+      - { name: tagline, label: Short line under the name, type: string }
+      - { name: description, label: Description, type: text }
+      - { name: benefits, label: What they get, type: string, list: true }
+  stall:
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: "{fields.name}" }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - name: type
+        label: Type
+        type: select
+        required: true
+        options: { values: [Food, Drink, Craft, Trade, Charity, Kids, Other] }
+      - { name: emoji, component: emoji }
+      - { name: description, label: What they do or sell, type: string }
+
+content:
+  - name: notice
+    label: 1. Homepage notice
+    type: file
+    path: _data/notice.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: show, label: Show this notice on the website, type: boolean, description: "Turn this off when the notice is no longer needed." }
+      - { name: text, label: What it says, type: text, description: "Appears in yellow across the top of the homepage." }
+
+  - name: festival
+    label: 2. Dates, venue and contact details
+    type: file
+    path: _data/festival.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: first_day, label: First day, type: date, required: true, description: "Changing the dates here updates every page, the countdown and the calendar button." }
+      - { name: first_day_opens, label: First day opens, component: time, required: true }
+      - { name: first_day_closes, label: First day closes, component: time, required: true }
+      - { name: last_day, label: Last day, type: date, required: true, description: "For a one-day festival, use the same date as the first day." }
+      - { name: last_day_opens, label: Last day opens, component: time, required: true }
+      - { name: last_day_closes, label: Last day closes, component: time, required: true }
+      - { name: venue, label: Venue, type: string, required: true }
+      - { name: street, label: Street, type: string, required: true }
+      - { name: village, label: Village, type: string, required: true }
+      - { name: district, label: Town or district, type: string, required: true }
+      - { name: county, label: County, type: string, required: true }
+      - { name: postcode, label: Postcode, type: string, required: true }
+      - { name: map_link, label: Google Maps link for the venue, component: weblink }
+      - { name: email, label: Festival email address, type: string, required: true, description: "Used on the Contact, Volunteer and Privacy pages." }
+      - { name: photos_email, label: Email address for people sending photos, type: string, description: "Used by the button on the Gallery page. If it's empty, the festival email is used." }
+      - { name: facebook, label: Facebook link, component: weblink }
+      - { name: instagram, label: Instagram link, component: weblink }
+      - name: share_image
+        label: Picture shown when the website is shared
+        type: image
+        description: "Seen on Facebook and WhatsApp. **The current picture has the 2027 date written on it**, so replace it when the dates change. Best size: 1200 x 630."
+        options: { media: pictures }
+
+  - name: lineup
+    label: 3. Line-up
+    type: file
+    path: _data/lineup.yml
+    operations: { create: false, delete: false }
+    fields:
+      - name: acts
+        label: Acts
+        type: object
+        description: "The website puts them in time order. While this list is empty, the page says the line-up is coming soon."
+        list:
+          collapsible: { collapsed: true, summary: "{fields.day}, {fields.time}: {fields.name}" }
+        fields:
+          - { name: name, label: Name of the act, type: string, required: true }
+          - name: day
+            label: Day
+            type: select
+            required: true
+            options: { values: [First day, Last day] }
+          - { name: time, label: Start time, component: time, description: "Like 2:30 PM. Leave it empty if you don't know yet." }
+          - { name: description, label: Short description, type: string }
+          - { name: headliner, label: Headliner, type: boolean }
+      - { name: intro, label: Words at the top of the page, type: text, description: "[dates] and [year] are filled in for you." }
+      - { name: soon_heading, label: Coming soon heading, type: string }
+      - { name: soon_text, label: Coming soon message, type: text }
+
+  - name: sponsors
+    label: 4. Sponsors
+    type: file
+    path: _data/sponsors.yml
+    operations: { create: false, delete: false }
+    fields:
+      - name: sponsors
+        label: Sponsors
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.name} ({fields.package})" }
+        fields:
+          - { name: name, label: Business name, type: string, required: true }
+          - name: package
+            label: Package
+            type: select
+            required: true
+            description: "This decides where they appear. Only have one Headline sponsor."
+            options: { values: [Headline, Area, Supporting, Community] }
+          - { name: logo, label: Logo, type: image, options: { media: sponsors } }
+          - { name: link, label: Link to their website or Facebook, component: weblink, description: "Not shown for Community sponsors, because their package doesn't include one." }
+          - { name: profile, label: About the business, type: text, description: "Only shown for Headline and Area sponsors. Leave an empty line between paragraphs." }
+      - { name: intro, label: Words at the top of the page, type: text }
+
+  - name: packages
+    label: 5. Sponsor packages and prices
+    type: file
+    path: _data/packages.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: intro, label: Words above the packages, type: text, description: "Check this still makes sense when a package sells out." }
+      - name: pack_pdf
+        label: Sponsorship pack (PDF)
+        type: file
+        description: "Upload the new pack here and the download button uses it. If prices change, change them in the PDF too."
+        options: { media: documents, extensions: [pdf] }
+      - { name: headline, label: Headline package, component: package, collapsible: { collapsed: true } }
+      - { name: area, label: Area package, component: package, collapsible: { collapsed: true } }
+      - { name: supporting, label: Supporting package, component: package, collapsible: { collapsed: true } }
+      - { name: community, label: Community package, component: package, collapsible: { collapsed: true } }
+
+  - name: stalls
+    label: 6. Stalls
+    type: file
+    path: _data/stalls.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: applications_open, label: Stall applications are open, type: boolean, description: "Turn this off to hide the Apply for a Stall button." }
+      - { name: apply_form, label: Google Form link for stall applications, component: weblink, description: "The questions themselves are changed in Google Forms." }
+      - { name: apply_heading, label: Heading above the button, type: string }
+      - { name: apply_text, label: Words above the button, type: text }
+      - { name: stalls, label: Confirmed stalls, component: stall }
+      - { name: also, label: Also at the festival, component: stall }
+      - { name: intro, label: Words at the top of the page, type: text }
+
+  - name: volunteer
+    label: 7. Volunteers and committee
+    type: file
+    path: _data/volunteer.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: intro, label: Words at the top of the page, type: text }
+      - name: roles
+        label: On-the-day roles
+        type: object
+        description: "While this list is empty, the page says roles are coming soon."
+        list:
+          collapsible: { collapsed: true, summary: "{fields.name}" }
+        fields:
+          - { name: name, label: Role, type: string, required: true }
+          - { name: description, label: What it involves, type: string }
+      - { name: volunteer_form, label: Google Form link for on-the-day volunteers, component: weblink, description: "Used once there are roles above. If it's empty, the button is the festival email." }
+      - { name: roles_note, label: Line above the roles, type: string }
+      - { name: roles_soon_text, label: Coming soon message, type: text }
+      - { name: committee_open, label: Show the Join the Committee section, type: boolean }
+      - { name: committee_intro, label: About joining the committee, type: text }
+      - { name: committee_deadline, label: Closing date for applications, type: string, description: "Like 30th May. Leave empty if there isn't one." }
+      - name: roles_pdf
+        label: Role descriptions (PDF)
+        type: file
+        description: "Upload a PDF here, or leave it empty to use the link below."
+        options: { media: documents, extensions: [pdf] }
+      - { name: roles_link, label: Role descriptions (Google Drive link), component: weblink }
+      - { name: committee_form, label: Google Form link for joining the committee, component: weblink }
+      - { name: thanks_names, label: Volunteers to thank by name, type: string, list: true, description: "Check each person is happy to be named." }
+
+  - name: info
+    label: 8. Info page
+    type: file
+    path: _data/info.yml
+    operations: { create: false, delete: false }
+    fields:
+      - name: cards
+        label: Information boxes
+        type: object
+        description: "The Venue and Times boxes come from form 2."
+        list:
+          collapsible: { collapsed: true, summary: "{fields.title}" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: emoji, component: emoji }
+          - { name: text, label: What it says, type: rich-text, required: true, options: { switcher: false, media: false } }
+          - { name: map_link, label: Google Maps link, component: weblink, description: "Adds a Get Directions link." }
+          - { name: unconfirmed, label: Not confirmed yet, type: boolean, description: "Shows the words in grey." }
+      - { name: intro, label: Words at the top of the page, type: text }
+
+  - name: gallery
+    label: 9. Gallery photos
+    type: file
+    path: _data/gallery.yml
+    operations: { create: false, delete: false }
+    fields:
+      - name: photos
+        label: Photos
+        type: object
+        description: "Only add photos you have permission to use, especially of children."
+        list:
+          collapsible: { collapsed: true, summary: "{index}. {fields.description}" }
+        fields:
+          - { name: photo, label: Photo, type: image, required: true, options: { media: gallery } }
+          - { name: description, label: What's in the photo, type: string, description: "Read aloud to people who can't see it." }
+      - { name: heading, label: Heading, type: string }
+      - { name: intro, label: Words at the top of the page, type: text }
+      - { name: share_text, label: Words above the Share Your Photos button, type: text }
+
+  - name: home
+    label: 10. Homepage words
+    type: file
+    path: _data/home.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: tagline, label: Line under the date, type: string }
+      - { name: heading, label: Main heading, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - name: cards
+        label: What's on boxes
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.title}" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: emoji, component: emoji }
+          - { name: text, label: Words, type: string }
+      - { name: press_name, label: Newspaper name, type: string }
+      - { name: press_headline, label: Newspaper headline, type: string }
+      - { name: press_link, label: Link to the newspaper story, component: weblink, description: "Leave empty to hide the newspaper line." }
+      - { name: involved_text, label: Words in the Get Involved box, type: text }
+
+  - name: contact
+    label: 11. Contact page words
+    type: file
+    path: _data/contact.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: intro, label: Words at the top of the page, type: text }
+      - { name: note, label: Note at the bottom, type: text }

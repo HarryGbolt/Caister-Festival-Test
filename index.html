@@ -1,0 +1,121 @@
+---
+layout: default
+title: "Caister Festival"
+description: "Caister Festival – a free family community event in Caister-on-Sea, Norfolk, on [dates]. Live music, food, stalls and fun for everyone."
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+{%- assign h = site.data.home -%}{%- assign notice = site.data.notice -%}{%- assign acts = site.data.lineup.acts -%}{%- assign d1 = f.first_day | date: "%Y-%m-%d" -%}{%- assign d2 = f.last_day | date: "%Y-%m-%d" -%}
+{%- capture gcal -%}https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Caister+Festival&amp;dates={{ d1 | date: "%Y%m%d" }}/{{ d2 | date: "%s" | plus: 90000 | date: "%Y%m%d" }}&amp;location={{ f.venue | append: ", " | append: f.street | append: ", " | append: f.village | append: ", " | append: f.postcode | url_encode }}&amp;details={{ d1 | date: "%A" }}+{{ f.first_day_opens | date: "%-I:%M%P" | remove: ":00" }}+-+{{ f.first_day_closes | date: "%-I:%M%P" | remove: ":00" }},+{% if d1 != d2 %}{{ d2 | date: "%A" }}+{{ f.last_day_opens | date: "%-I:%M%P" | remove: ":00" }}+-+{{ f.last_day_closes | date: "%-I:%M%P" | remove: ":00" }}.+{% endif %}A+free+family+community+event.+https://www.caisterfestival.co.uk/{%- endcapture %}
+{%- assign has_acts = false -%}{%- if acts and acts.size > 0 -%}{%- assign has_acts = true -%}{%- endif %}
+  {% if notice.show and notice.text and notice.text != "" -%}
+  <!-- ===== NOTICE: switched on and off in the editing tool ===== -->
+  <div class="site-notice" role="status">{{ notice.text | strip | escape | newline_to_br }}</div>
+  {% endif -%}
+  <!-- ===== TOP OF HOMEPAGE: sky, bunting, title and seaside scene =====
+       Everything in here is styled in styles.css → HOMEPAGE SEASIDE SCENE -->
+  <div class="home-top">
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <!-- ===== HERO: festival name, date, countdown and main buttons ===== -->
+  <div class="hero">
+    <h1>Caister<br>Festival</h1>
+    <div class="date-pill">📅 {{ dates }}</div>
+    <p class="hero-sub">{{ h.tagline | escape }}</p>
+    <!-- Countdown: main.js fills this in, using the dates below. -->
+    <div class="countdown" id="countdown" data-start="{{ d1 }}T{{ f.first_day_opens | date: "%H:%M" }}:00{{ d1 | append: " 12:00" | date: "%:z" }}" data-end="{{ d2 }}T{{ f.last_day_closes | date: "%H:%M" }}:00{{ d2 | append: " 12:00" | date: "%:z" }}" hidden></div>
+    <div class="hero-btns">
+      <!-- The coral button is the main one. Once acts are added, the Line-Up button moves to the front and turns coral by itself. -->
+      {% if has_acts %}<a href="{{ B }}/lineup/" class="btn btn-coral">🎵 See the Line-Up</a>{% endif %}
+      <details class="cal">
+        <summary class="btn btn-{% if has_acts %}outline{% else %}coral{% endif %}">🗓️ Add to Calendar</summary>
+        <div class="cal-menu">
+          <a href="{{ B }}/downloads/caister-festival.ics" data-track="add_to_calendar" data-label="Apple or Outlook">Apple or Outlook {% if d1 != d2 %}<small>both days</small>{% endif %}</a>
+          <a href="{{ gcal }}" target="_blank" rel="noopener" data-track="add_to_calendar" data-label="Google">Google {% if d1 != d2 %}<small>both days</small>{% endif %}</a>
+        </div>
+      </details>
+      {% unless has_acts %}<a href="{{ B }}/lineup/" class="btn btn-outline">🎵 See the Line-Up</a>{% endunless %}
+    </div>
+  </div>
+  <!-- Seaside scene (decoration only) -->
+  <div class="seaside" aria-hidden="true">
+    <div class="sun"></div>
+    <!-- Wind turbines on the horizon, like Scroby Sands -->
+    <svg class="turbines" viewBox="0 0 240 80">
+      <defs><g id="blades"><path d="M0,0 L-1.6,-7 L0,-24 L1.6,-7Z"/><path d="M0,0 L-1.6,-7 L0,-24 L1.6,-7Z" transform="rotate(120)"/><path d="M0,0 L-1.6,-7 L0,-24 L1.6,-7Z" transform="rotate(240)"/><circle r="2"/></g></defs>
+      <g fill="#fff">
+        <path d="M38.8,80 L39.4,32 h1.2 L41.2,80Z"/><g transform="translate(40 31)"><use href="#blades" class="spin"/></g>
+        <path d="M98.8,80 L99.4,42 h1.2 L101.2,80Z"/><g transform="translate(100 41) scale(.8)"><use href="#blades" class="spin spin-b"/></g>
+        <path d="M153.8,80 L154.4,34 h1.2 L156.2,80Z"/><g transform="translate(155 33) scale(.95)"><use href="#blades" class="spin spin-c"/></g>
+        <path d="M208.8,80 L209.4,46 h1.2 L211.2,80Z"/><g transform="translate(210 45) scale(.7)"><use href="#blades" class="spin"/></g>
+      </g>
+    </svg>
+    <div class="sea sea-back"></div>
+    <!-- Caister lifeboat, bobbing on the waves -->
+    <svg class="boat" viewBox="130 14 146 100">
+      <path d="M205,58 V22 M196,34 H214 M200,58 L205,40 L210,58" stroke="#5B6670" stroke-width="2" fill="none"/><rect x="202" y="17" width="6" height="8" rx="1" fill="#fff"/>
+      <path d="M160,84 V68 q0,-5 5,-5 H188 L193,56 H222 L226,64 H248 q5,0 5,5 V84Z" fill="#F47B20"/>
+      <path d="M197,61 H218 V69 H197Z M228,69 h6 v7 h-6Z M238,69 h6 v7 h-6Z" fill="#1D3245"/><circle cx="172" cy="73" r="3.5" fill="#BFE8F8" stroke="#1D3245" stroke-width="1.5"/>
+      <path d="M134,80 Q200,88 272,80 L262,104 Q208,112 152,106Z" fill="#1D3F66"/>
+      <path d="M134,80 Q200,88 272,80 L271,84 Q200,92 136,84Z" fill="#E03A3E"/>
+      <path d="M147,99 Q206,106 264.500,98 L262,104 L255,112 H162 L152,106Z" fill="#fff"/>
+    </svg>
+    <div class="sea sea-mid"></div>
+    <div class="sea sea-front"></div>
+    <div class="beach"></div>
+    <!-- Caister Lifeboat Station -->
+    <svg class="station" viewBox="0 0 145 125">
+      <!-- building -->
+      <path d="M12,118 V54 Q58,2 104,54 V118Z" fill="#D42B2F"/>
+      <path d="M22,46 V110 M32,37 V110 M42,32 V110 M52,29 V110 M62,29 V110 M72,31 V110 M82,36 V110 M92,44 V110" stroke="#B02024" stroke-width="1.5"/>
+      <path d="M12,109 H104 V118 H12Z" fill="#2B3440"/>
+      <path d="M7,58 Q58,-4 109,58" fill="none" stroke="#2B3440" stroke-width="8"/>
+      <path d="M11,59 Q58,4 105,59" fill="none" stroke="#fff" stroke-width="3"/>
+      <rect x="24" y="48" width="68" height="16" rx="1.5" fill="#fff"/>
+      <text x="58" y="60" text-anchor="middle" textLength="60" lengthAdjust="spacingAndGlyphs" font-family="Poppins, sans-serif" font-weight="800" font-size="11.5" fill="#1D3245">LIFEBOAT</text>
+      <rect x="22" y="75" width="24" height="16" fill="#BFE8F8" stroke="#fff" stroke-width="2.5"/><path d="M34,75 V91" stroke="#fff" stroke-width="2"/>
+      <path d="M65,109 V84 a12,12 0 0 1 24,0 V109Z" fill="#fff"/><path d="M68,109 V85 a9,9 0 0 1 18,0 V109Z" fill="#1D3F66"/><circle cx="82" cy="97" r="1.4" fill="#fff"/>
+      <path d="M62,109 H92 V113 H96 V118 H58 V113 H62Z" fill="#CBD2D8"/>
+      <!-- flagpole -->
+      <path d="M118,118 V12" stroke="#fff" stroke-width="2.5"/><path d="M119,13 L139,19 L119,26Z" fill="#FFB347"/>
+    </svg>
+    <!-- Sandcastle, bucket and spade -->
+    <svg class="castle" viewBox="0 0 170 90">
+      <path d="M16,86 V44 h8 v7 h8 v-7 h8 v7 h10 V28 h8 v7 h9 v-7 h9 v7 h8 v16 h9 v-7 h8 v7 h8 v-7 h8 V86Z" fill="#E3B768"/>
+      <path d="M58,86 V70 a9,9 0 0 1 18,0 V86Z" fill="#B98A3E"/><path d="M67,28 V8" stroke="#7A4B2A" stroke-width="2"/><path d="M68,8 L86,14 L68,20Z" fill="#FF6B6B"/>
+      <path d="M128,60 H156 L152,86 H132Z" fill="#E14F4F"/><path d="M129,60 a13,13 0 0 1 26,0" fill="none" stroke="#fff" stroke-width="2.5"/>
+    </svg>
+  </div>
+  </div>
+  {%- assign hs = site.data.sponsors.sponsors | where: "package", "Headline" | first %}
+  {% if hs -%}
+  <!-- ===== HEADLINE SPONSOR BAND ===== -->
+  <a href="{{ B }}/sponsors/#headline" class="headline-band" data-track="sponsor_view_click" data-label="{{ hs.name | escape }}">
+    {% if hs.logo and hs.logo != "" %}<img src="{{ B }}{{ hs.logo }}" alt="{{ hs.name | escape }} logo"/>{% endif %}
+    <div class="headline-band-text">
+      <small>Caister Festival – proudly sponsored by</small>
+      <strong>{{ hs.name | escape }}</strong>
+      <span>Our {{ yr }} Headline Sponsor →</span>
+    </div>
+  </a>
+  {% endif %}
+  <div class="sec-wrap">
+    <!-- ===== SECTION: A Day for Everyone ===== -->
+    <div class="panel">
+      <div class="sec-title">{{ h.heading | escape }}</div>
+      <p class="sec-intro">{{ h.intro | escape }}</p>
+      <div class="card-grid">
+        {%- for c in h.cards %}
+        <div class="acard"><div class="icon">{{ c.emoji | escape }}</div><h3>{{ c.title | escape }}</h3><p>{{ c.text | escape }}</p></div>
+        {%- endfor %}
+      </div>
+      {% if h.press_link and h.press_link != "" %}<p class="press-mention">📰 As featured in the {{ h.press_name | escape }}: <a href="{{ h.press_link | escape }}" target="_blank" rel="noopener">{{ h.press_headline | escape }}</a></p>{% endif %}
+    </div>
+    <!-- ===== SECTION: Get Involved ===== -->
+    <div class="panel panel-coral panel-cta">
+      <div class="sec-title center-title">Get Involved</div>
+      <p class="sec-intro">{{ h.involved_text | escape }}</p>
+      <div class="btn-row">
+        <a href="{{ B }}/volunteer/" class="btn btn-coral">🙋 Volunteer</a>
+        <a href="{{ B }}/sponsors/" class="btn btn-seafoam">🤝 Become a Sponsor</a>
+      </div>
+    </div>
+  </div>

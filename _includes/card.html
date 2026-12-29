@@ -1,0 +1,3 @@
+{%- assign kind = include.s.type | default: "Other" -%}
+{%- assign k = kind | downcase -%}
+<div class="stcard{% if k == 'kids' or k == 'drink' %} stcard-{{ k }}{% endif %}">{% if include.s.emoji and include.s.emoji != '' %}<div class="sticon">{{ include.s.emoji | escape }}</div>{% endif %}<div class="stcat{% if k == 'kids' or k == 'drink' %} stcat-{{ k }}{% endif %}">{{ kind | upcase | escape }}</div><h3>{{ include.s.name | escape }}</h3><p>{{ include.s.description | escape }}</p></div>

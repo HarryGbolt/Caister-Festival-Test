@@ -1,0 +1,7 @@
+{%- comment -%} Turns blank lines in typed text into paragraphs. {%- endcomment -%}
+{%- capture gap %}
+
+{% endcapture -%}
+{%- assign paras = include.text | strip | split: gap -%}
+{%- for p in paras %}<p>{{ p | strip | escape | newline_to_br }}</p>
+{% endfor -%}

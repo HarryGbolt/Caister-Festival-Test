@@ -1,0 +1,41 @@
+---
+layout: default
+title: "Line-Up"
+description: "The Caister Festival [year] line-up – live music and entertainment across the weekend of [days]."
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+{%- assign l = site.data.lineup -%}{%- assign d1 = f.first_day | date: "%Y-%m-%d" -%}{%- assign d2 = f.last_day | date: "%Y-%m-%d" %}
+  <div class="sec-wrap">
+    <div class="panel">
+      <div class="sec-title">{{ yr }} Line-Up</div>
+      <p class="sec-intro">{{ l.intro | escape | replace: "[dates]", dates | replace: "[year]", yr }}</p>
+      {% if l.acts and l.acts.size > 0 -%}
+      {%- assign which_days = "First day,Last day" | split: "," -%}
+      {%- for w in which_days -%}
+        {%- if w == "First day" -%}{%- assign the_date = d1 -%}{%- else -%}{%- assign the_date = d2 -%}{%- endif -%}
+        {%- assign todays = l.acts | where: "day", w -%}
+        {%- if todays.size > 0 %}
+      <p class="cat-heading">{{ the_date | date: "%A" }} {% include day.html d=the_date %} {{ the_date | date: "%B" }}</p>
+      <table class="ltable">
+        <thead><tr><th>Time</th><th>Act</th></tr></thead>
+        <tbody>
+          {%- comment -%} Put the acts in time order: 24-hour time, then position in the list {%- endcomment -%}
+          {%- capture order -%}{%- for act in todays -%}{{ act.time | default: "11:59 PM" | date: "%H:%M" }}~{{ forloop.index0 }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+          {%- assign order = order | split: "," | sort -%}
+          {%- for o in order -%}{%- assign parts = o | split: "~" -%}{%- assign idx = parts[1] | plus: 0 -%}{%- assign act = todays[idx] %}
+          <tr{% if act.headliner %} class="hline"{% endif %}><td class="tcol">{% if act.time and act.time != "" %}{{ act.time | upcase | escape }}{% else %}TBC{% endif %}</td><td><strong>{{ act.name | escape }}</strong>{% if act.headliner %}<span class="sbadge">Headliner</span>{% endif %}{% if act.description and act.description != "" %}<br>{{ act.description | escape }}{% endif %}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+        {%- endif -%}
+      {%- endfor %}
+      {%- else %}
+      <div class="notice-box center" style="margin-top: 1.5rem; border-left: none; background: rgba(58,127,191,0.09); text-align: center; padding: 2.5rem 2rem;">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎵</div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">{{ l.soon_heading | escape }}</h3>
+        <p style="margin-bottom: 1.2rem;">{{ l.soon_text | escape | replace: "[dates]", dates | replace: "[year]", yr }}</p>
+        <a href="{{ f.facebook | escape }}" target="_blank" rel="noopener" data-track="social_click" data-label="Facebook" class="btn btn-navy">Follow us on Facebook →</a>
+      </div>
+      {%- endif %}
+    </div>
+  </div>

@@ -1,0 +1,29 @@
+---
+---
+{%- assign f = site.data.festival -%}{%- assign yr = f.first_day | date: "%Y" -%}{%- assign d1 = f.first_day | date: "%Y-%m-%d" -%}{%- assign d2 = f.last_day | date: "%Y-%m-%d" -%}{%- capture place -%}{{ f.venue }}\, {{ f.street }}\, {{ f.village }}\, {{ f.postcode }}{%- endcapture -%}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Caister Festival//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:{{ yr }}-saturday@caisterfestival.co.uk
+DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%S" }}Z
+DTSTART:{% include utc.html d=f.first_day t=f.first_day_opens %}
+DTEND:{% include utc.html d=f.first_day t=f.first_day_closes %}
+SUMMARY:Caister Festival - {{ f.first_day | date: "%A" }}
+LOCATION:{{ place }}
+DESCRIPTION:A free family community event. www.caisterfestival.co.uk
+URL:https://www.caisterfestival.co.uk/
+END:VEVENT
+{% if d1 != d2 %}BEGIN:VEVENT
+UID:{{ yr }}-sunday@caisterfestival.co.uk
+DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%S" }}Z
+DTSTART:{% include utc.html d=f.last_day t=f.last_day_opens %}
+DTEND:{% include utc.html d=f.last_day t=f.last_day_closes %}
+SUMMARY:Caister Festival - {{ f.last_day | date: "%A" }}
+LOCATION:{{ place }}
+DESCRIPTION:A free family community event. www.caisterfestival.co.uk
+URL:https://www.caisterfestival.co.uk/
+END:VEVENT
+{% endif %}END:VCALENDAR

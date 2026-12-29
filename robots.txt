@@ -1,0 +1,6 @@
+---
+---
+User-agent: *
+{% if site.test_copy %}Disallow: /{% else %}Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml{% endif %}

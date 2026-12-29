@@ -1,0 +1,93 @@
+---
+layout: default
+title: "Gallery"
+description: "Photos from previous Caister Festivals in Caister-on-Sea."
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+
+<style>
+  /* ── Gallery-specific styles ── */
+  .gallery-hero {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+  }
+  .gallery-hero h1 {
+    font-family: 'Titan One', cursive;
+    font-size: clamp(2.4rem, 8vw, 5rem);
+    color: #F04F4F;
+    line-height: 1.05;
+    text-shadow: 3px 4px 0 rgba(255,107,107,0.12);
+  }
+  .gallery-hero p {
+    margin-top: .7rem;
+    font-size: clamp(.88rem, 2vw, 1rem);
+    color: var(--navy);
+    font-weight: 600;
+    letter-spacing: .03em;
+  }
+
+  /* ── Masonry grid ── */
+  .photo-grid {
+    columns: 3;
+    column-gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+  }
+  @media (max-width: 768px) {
+    .photo-grid { columns: 2; column-gap: 10px; }
+    .gallery-hero { padding-top: 4.5rem; }  /* room under the bunting */
+  }
+  @media (max-width: 480px) { .photo-grid { columns: 1; } }
+
+  .photo-item {
+    break-inside: avoid;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(58,127,191,0.13);
+    background: rgba(255,255,255,0.6);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .photo-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(58,127,191,0.2);
+  }
+  .photo-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+  }
+
+  /* ── CTA panel ── */
+  .gallery-cta {
+    text-align: center;
+    padding: 1rem 1.5rem 3rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .gallery-cta p {
+    font-size: .95rem;
+    color: #555;
+    font-weight: 500;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+</style>
+{%- assign g = site.data.gallery %}
+  <div class="gallery-hero">
+    <h1>📸 {{ g.heading | escape }}</h1>
+    <p>{{ g.intro | escape }}</p>
+  </div>
+  <div class="photo-grid" id="photoGrid">
+    {%- for p in g.photos %}{% if p.photo and p.photo != "" %}
+    <div class="photo-item">
+      <img src="{{ B }}{{ p.photo }}" alt="{{ p.description | default: "Caister Festival" | escape }}" loading="lazy" decoding="async"/>
+    </div>
+    {%- endif %}{% endfor %}
+  </div>
+  <div class="gallery-cta">
+    <p>{{ g.share_text | escape }}</p>
+    <a href="mailto:{{ f.photos_email | default: f.email | escape }}" class="btn btn-coral">📸 Share Your Photos →</a>
+  </div>

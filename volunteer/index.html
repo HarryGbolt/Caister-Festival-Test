@@ -1,0 +1,78 @@
+---
+layout: default
+title: "Volunteer"
+description: "Volunteer at Caister Festival [year] – help make our free community festival happen."
+---
+{%- assign B = site.baseurl -%}{%- assign f = site.data.festival -%}{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}{%- assign yr = f.first_day | date: "%Y" -%}
+{%- assign v = site.data.volunteer %}
+  <div class="sec-wrap">
+    <div class="panel">
+      <div class="sec-title">Volunteer</div>
+      <p class="sec-intro">{{ v.intro | escape }}</p>
+      <p class="vol-subhead">On-the-Day Volunteer Roles</p>
+      <p class="vol-subhead-note">{{ v.roles_note | escape }}</p>
+      {% if v.roles and v.roles.size > 0 -%}
+      <div class="roles-grid">
+        {%- for r in v.roles %}
+        <div class="rcard"><h4>{{ r.name | escape }}</h4><p>{{ r.description | escape }}</p></div>
+        {%- endfor %}
+      </div>
+      <div class="btn-row" style="margin-top: 1.4rem;">
+        {% if v.volunteer_form and v.volunteer_form != "" %}<a href="{{ v.volunteer_form | escape }}" target="_blank" rel="noopener" data-track="volunteer_click" class="btn btn-coral">🙌 Sign Up to Volunteer →</a>{% else %}<a href="mailto:{{ f.email | escape }}" class="btn btn-coral">{{ f.email | escape }}</a>{% endif %}
+      </div>
+      {%- else %}
+      <div class="notice-box center" style="border-left: none; background: rgba(255,179,71,0.12); text-align: center; padding: 2rem;">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🙌</div>
+        <h3 style="margin-bottom: 0.5rem;">On-the-Day Roles Coming Soon!</h3>
+        <p>{{ v.roles_soon_text | escape }}</p>
+        <div class="btn-row" style="margin-top: 1rem;">
+          <a href="mailto:{{ f.email | escape }}" class="btn btn-coral">{{ f.email | escape }}</a>
+        </div>
+      </div>
+      {%- endif %}
+    </div>
+    {% if v.committee_open -%}
+    <!-- Committee Section -->
+    {%- assign has_deadline = false -%}{%- if v.committee_deadline and v.committee_deadline != "" -%}{%- assign has_deadline = true -%}{%- endif -%}
+    {%- assign roles_url = v.roles_link | default: "" -%}{%- if v.roles_pdf and v.roles_pdf != "" -%}{%- assign roles_url = v.roles_pdf | prepend: B -%}{%- endif %}
+    <div class="panel reveal" style="margin-top: 2rem;">
+      <div class="sec-title">Join the Committee 🏆</div>
+      <p class="sec-intro">{{ v.committee_intro | escape }}</p>
+
+      <p class="vol-subhead-note">We have a number of committee roles available{% if has_deadline %} — applications close <strong>{{ v.committee_deadline | escape }}</strong>{% endif %}. Read the role descriptions to find out more, then express your interest using the form below.</p>
+      {% if roles_url != "" %}
+      <div class="notice-box center" style="margin-top: 1.8rem; border-left: 4px solid var(--coral); background: rgba(255,107,107,0.07); padding: 1.8rem 2rem;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📄</div>
+        <h3 style="margin-bottom: 0.5rem;">Read the Role Descriptions</h3>
+        <p style="margin-bottom: 1.2rem;">Full details of each role, including responsibilities, skills required, and time commitment are available in our role descriptions document.</p>
+        <div class="btn-row">
+          <a href="{{ roles_url | escape }}" target="_blank" rel="noopener" data-track="volunteer_click" class="btn btn-coral">📄 View Role Descriptions →</a>
+        </div>
+      </div>
+      {% endif %}{% if v.committee_form and v.committee_form != "" %}
+      <div class="notice-box center" style="margin-top: 1.2rem; border-left: none; background: rgba(58,127,191,0.09); padding: 1.8rem 2rem;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">✍️</div>
+        <h3 style="margin-bottom: 0.5rem;">Express Your Interest{% if has_deadline %} — Closes {{ v.committee_deadline | escape }}{% endif %}</h3>
+        <p style="margin-bottom: 1.2rem;">Interested in joining the committee? Fill in our expression of interest form and a member of the team will be in touch.</p>
+        <div class="btn-row">
+          <a href="{{ v.committee_form | escape }}" target="_blank" rel="noopener" data-track="volunteer_click" class="btn btn-navy">✍️ Express Your Interest →</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    {%- endif %}
+
+    <div class="vols-panel">
+      <div class="sec-title">Thank You to Our Volunteers! 🌟</div>
+      <p class="sec-intro">Caister Festival exists because of the incredible people who give up their time to make it happen. A massive thank you to everyone who has already signed up!</p>
+      <div class="vol-wall">
+        {%- for who in v.thanks_names %}
+        <div class="vchip">{{ who | escape }}</div>
+        {%- else %}
+        <div class="vchip">Volunteer names will appear here</div>
+        {%- endfor %}
+        <div class="vchip">💛 More to be announced</div>
+      </div>
+      <p class="vol-thanks-note">As volunteers are confirmed, their names will be added here with our heartfelt thanks.</p>
+    </div>
+  </div>

@@ -1,0 +1,9 @@
+# Settings for the whole website. Editors don't need to touch this file.
+title: Caister Festival
+url: https://www.caisterfestival.co.uk
+baseurl: /Caister-Festival-Test     # the live site uses "" here
+timezone: Europe/London
+test_copy: true                     # the live site uses false: this hides the site from Google and shows the TEST COPY label
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+exclude: [README.md, GUIDE.md]

@@ -1,0 +1,3 @@
+{%- comment -%} Writes the festival dates, e.g. "26th & 27th June". Add year=true for the year, joiner="and" to spell out the &. {%- endcomment -%}
+{%- assign f = site.data.festival -%}{%- assign amp = include.joiner | default: "&amp;" -%}{%- assign a = f.first_day | date: "%Y-%m-%d" -%}{%- assign b = f.last_day | date: "%Y-%m-%d" -%}{%- assign ma = a | date: "%B" -%}{%- assign mb = b | date: "%B" -%}
+{%- if a != b -%}{%- include day.html d=a -%}{%- if ma != mb -%}{{ " " }}{{ ma }}{%- endif -%}{{ " " }}{{ amp }}{{ " " }}{%- endif -%}{%- include day.html d=b -%}{{ " " }}{{ mb }}{%- if include.year -%}{{ " " }}{{ b | date: "%Y" }}{%- endif -%}

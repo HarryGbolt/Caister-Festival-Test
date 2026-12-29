@@ -1,0 +1,82 @@
+{%- assign f = site.data.festival -%}
+{%- assign B = site.baseurl -%}
+{%- capture dates -%}{%- include dates.html year=true -%}{%- endcapture -%}
+{%- capture days -%}{%- include dates.html -%}{%- endcapture -%}
+{%- assign yr = f.first_day | date: "%Y" -%}
+{%- assign hs = site.data.sponsors.sponsors | where: "package", "Headline" | first -%}
+{%- capture hl -%}{%- if hs -%}Headline sponsor: {{ hs.name | escape }}.{%- endif -%}{%- endcapture -%}
+{%- assign description = page.description | escape | replace: "[dates]", dates | replace: "[days]", days | replace: "[year]", yr | replace: "[headline]", hl | strip -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<link rel="icon" type="image/png" href="{{ B }}/images/icon-64.png"/>
+<link rel="apple-touch-icon" href="{{ B }}/images/icon-180.png"/>
+<title>{{ page.title | escape }}{% if page.url != "/" %} – Caister Festival{% endif %}</title>
+<meta name="description" content="{{ description }}"/>
+<!-- What Facebook, WhatsApp etc. show when this page is shared -->
+<link rel="canonical" href="{{ site.url }}{{ page.url }}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Caister Festival"/>
+<meta property="og:url" content="{{ site.url }}{{ page.url }}"/>
+<meta property="og:title" content="{% if page.url == "/" %}Caister Festival – {{ dates }}{% else %}{{ page.title | escape }} – Caister Festival{% endif %}"/>
+<meta property="og:description" content="{{ description }}"/>
+<meta property="og:image" content="{{ site.url }}{{ f.share_image | default: "/images/share.jpg" }}"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Caister Festival, {% include dates.html year=true joiner="and" %}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+{% if page.url == "/" -%}
+<!-- Proves to Google Search Console that this site is ours. Do not remove. -->
+<meta name="google-site-verification" content="gZ_CA-ow7frhZP3lJTDqcYlrVlZBVe9DoiN0QWDfBbU"/>
+<!-- Tells Google the name to show in search results (homepage only) -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Caister Festival","alternateName":["caisterfestival.co.uk"],"url":"https://www.caisterfestival.co.uk/"}
+</script>
+{% endif -%}
+{% if site.test_copy -%}
+<meta name="robots" content="noindex, nofollow"/>
+{% endif -%}
+<!-- Fonts: Titan One (big headings) + Poppins (everything else) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Poppins:wght@400;500;600;700;800;900&display=swap"/>
+<link rel="stylesheet" href="{{ B }}/styles.css"/>
+</head>
+<body>
+<div class="page-wrapper">
+  {% if page.url != "/" -%}
+  <!-- Decorative background: sky, clouds and bunting (styled in styles.css → DECORATIVE BACKGROUND) -->
+  <div class="bg-canvas" aria-hidden="true"></div>
+  {% endif -%}
+  <!-- ===== NAVIGATION ===== The menu for every page. If you add or rename a page, change it here and in sitemap.xml -->
+  <nav>
+    <a class="nav-logo" href="{{ B }}/"><img src="{{ B }}/images/logo-mark.webp" alt="" width="38" height="38"/>Caister Festival</a>
+    <!-- Menu button: only shown on phones (opens/closes the link list) -->
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+    <div class="nav-links-wrap">
+      <ul class="nav-links" id="nav-links">
+        {%- assign menu = "Home:/,Line-Up:/lineup/,Stalls:/stalls/,Sponsors:/sponsors/,Volunteer:/volunteer/,Gallery:/gallery/,Info:/info/,Contact:/contact/" | split: "," -%}
+        {%- for item in menu %}{% assign i = item | split: ":" %}
+        <li><a href="{{ B }}{{ i[1] }}"{% if page.url == i[1] %} class="active"{% endif %}>{{ i[0] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </nav>
+{{ content }}
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <img class="footer-logo" src="{{ B }}/images/logo.webp" alt="Caister Festival logo" width="120" height="120" loading="lazy"/>
+    <div class="flogo">Caister Festival</div>
+    <p>{{ dates }} · {{ f.venue | escape }}, {{ f.street | escape }}, {{ f.village | escape }}, {{ f.postcode | escape }}</p>
+    <p class="footer-sub">{{ page.footer_sub | default: "A free community event for everyone · Organised entirely by volunteers" }}</p>
+    <p class="footer-links"><a href="{{ B }}/privacy/">Privacy &amp; Cookies</a> · <button type="button" data-cookie-settings>Cookie choice</button></p>
+    <p class="footer-copy">© {{ site.time | date: "%Y" }} Caister Festival</p>
+  </footer>
+</div>
+{% if site.test_copy %}<div class="test-copy">TEST COPY</div>{% endif %}
+  <!-- Site-wide JavaScript (menu, countdown, cookie choice and visitor statistics) -->
+  <script src="{{ B }}/main.js"></script>
+</body>
+</html>
