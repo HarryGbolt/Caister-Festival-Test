@@ -1,5 +1,13 @@
 intro: Caister Festival wouldn't be possible without the generous support of our sponsors. A huge thank you to everyone who helps make this community event happen.
 sponsors:
+  - name: Area Shop
+    package: Area
+    logo: /images/sponsors/aldreds.webp
+    link: https://example.com/?a=1&b=2
+    profile: We sell things.
+  - name: Support Shop
+    package: Supporting
+    link: https://example.com
   - name: AJ Trade Plastics
     package: Headline
     logo: /images/sponsors/aj-trade-plastics.webp

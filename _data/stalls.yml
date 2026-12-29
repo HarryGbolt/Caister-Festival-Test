@@ -1,9 +1,12 @@
 intro: From local crafts to delicious street food — there's something for everyone.
-applications_open: true
+applications_open: false
 apply_heading: Stalls Being Announced
 apply_text: We're confirming our food, craft and trade stalls now, and they'll be listed here as they sign up. Would you like to be one of them?
 apply_form: https://forms.gle/EUmFy8NnCZbwCcZz6
-stalls: []
+stalls:
+  - name: Pizza Van
+    type: Food
+    description: Pizza
 also:
   - name: Fairground Rides
     type: Kids

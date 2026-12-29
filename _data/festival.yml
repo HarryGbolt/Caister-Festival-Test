@@ -1,9 +1,9 @@
-first_day: "2027-06-26"
+first_day: 2028-07-31
 first_day_opens: "11:30 AM"
 first_day_closes: "9:00 PM"
-last_day: "2027-06-27"
+last_day: 2028-08-01
 last_day_opens: "10:00 AM"
-last_day_closes: "4:00 PM"
+last_day_closes: 4:30 pm
 venue: King George V Playing Field
 street: Allendale Road
 village: Caister-on-Sea
@@ -12,7 +12,7 @@ county: Norfolk
 postcode: NR30 5ES
 map_link: "https://www.google.com/maps/place/King+George+V+Playground/@52.6498669,1.729284,19.46z/data=!4m15!1m8!3m7!1s0x47da07028dc47f69:0xf5faa638ecf209e3!2sAllendale+Rd,+Caister-on-Sea,+Great+Yarmouth!3b1!8m2!3d52.6483396!4d1.7298878!16s%2Fg%2F1tf7066h!3m5!1s0x47da0742790b76ab:0x6b7847b5f6f36e3e!8m2!3d52.6498403!4d1.7294263!16s%2Fg%2F11svwnvdr5?entry=ttu&g_ep=EgoyMDI2MDUwMi4wIKXMDSoASAFQAw%3D%3D"
 email: hello@caisterfestival.co.uk
-photos_email: harry@caisterfestival.co.uk
+photos_email:
 facebook: https://www.facebook.com/profile.php?id=61551934727493
 instagram: https://www.instagram.com/caisterfestival/
 share_image: /images/other/share.jpg

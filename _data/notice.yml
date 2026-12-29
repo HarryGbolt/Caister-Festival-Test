@@ -1,2 +1,2 @@
-show: false
-text: "Sorry, no dogs today. It's too hot for them."
+show: true
+text: "No dogs today & it's <b>hot</b>\nPlease bring water"
