@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Poppins:wght@400;500;600;700;800;900&display=swap"/>
-<link rel="stylesheet" href="{{ B }}/styles.css"/>
+<link rel="stylesheet" href="{{ B }}/styles.css?v={{ site.time | date: "%s" }}"/>
 </head>
 <body>
 <div class="page-wrapper">
@@ -77,6 +77,6 @@
 </div>
 {% if site.test_copy %}<div class="test-copy">TEST COPY</div>{% endif %}
   <!-- Site-wide JavaScript (menu, countdown, cookie choice and visitor statistics) -->
-  <script src="{{ B }}/main.js"></script>
+  <script src="{{ B }}/main.js?v={{ site.time | date: "%s" }}"></script>
 </body>
 </html>
