@@ -116,6 +116,11 @@ content:
         type: image
         description: "Seen on Facebook and WhatsApp. **The current picture has the 2027 date written on it**, so replace it when the dates change. Best size: 1200 x 630."
         options: { media: pictures }
+      - name: google_image
+        label: Square picture for Google
+        type: image
+        description: "Google can show this next to the homepage in search results. **It has the 2027 date written on it**, so replace it when the dates change. Best size: 1200 x 1200."
+        options: { media: pictures }
 
   - name: lineup
     label: 3. Line-up

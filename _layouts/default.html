@@ -34,6 +34,12 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Caister Festival","alternateName":["caisterfestival.co.uk"],"url":"https://www.caisterfestival.co.uk/"}
 </script>
+{% if f.google_image -%}
+<!-- The square picture Google can show in search results -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","url":"https://www.caisterfestival.co.uk/","primaryImageOfPage":"https://www.caisterfestival.co.uk{{ f.google_image }}"}
+</script>
+{% endif -%}
 {% endif -%}
 {% if site.test_copy -%}
 <meta name="robots" content="noindex, nofollow"/>
